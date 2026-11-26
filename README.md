@@ -22,3 +22,53 @@ L'applicazione adotta un'architettura ibrida a tre livelli (Presentation, Applic
 3. **Tracciamento della Filiera e Mappa:** Aggiunta sequenziale di tappe di rigenerazione geolocalizzate su mappa.
 4. **Audit e Audit di Integrità (Tamper-Detection):** Funzione di controllo che ricalcola l'hash off-chain e lo confronta in tempo reale con lo stato on-chain sulla blockchain.
 5. **Consultazione Pubblica via QR Code:** Accesso immediato da parte del consumatore finale alla scheda trasparente del capo senza necessità di autenticazione.
+
+## ⚙️ Installazione ed Esecuzione in Locale
+
+### Prerequisiti
+* **Node.js** (v18 o superiore) e **npm**
+* Un cluster **MongoDB Atlas** (o istanza MongoDB locale)
+* Una chiave API di **Google Cloud / Gemini**
+* Un wallet configurato su **Polygon Amoy Testnet** e l'indirizzo dello Smart Contract deployato
+
+### 1. Clonazione del repository
+```bash
+git clone https://github.com/gdesimini/DPP-Textile-Blockchain.git
+cd DPP-Textile-Blockchain
+```
+
+### 2. Configurazione e avvio del Backend (`dpp-backend`)
+```bash
+cd dpp-backend
+npm install
+```
+Crea un file `.env` nella cartella `dpp-backend` compilando le seguenti variabili d'ambiente:
+```env
+PORT=5000
+MONGODB_URI=la_tua_stringa_di_connessione_mongodb
+POLYGON_AMOY_RPC=https://polygon-amoy-bor-rpc.publicnode.com
+CONTRACT_ADDRESS=indirizzo_smart_contract_deployato
+PRIVATE_KEY=la_tua_private_key_wallet_amoy
+GOOGLE_CLOUD_API_KEY=la_tua_api_key_google_gemini
+JWT_SECRET=la_tua_chiave_segreta_jwt
+```
+Avvia il server:
+```bash
+npm start
+```
+
+### 3. Configurazione e avvio del Frontend (`dpp-frontend`)
+In un nuovo terminale, spostati nella cartella del frontend:
+```bash
+cd dpp-frontend
+npm install
+```
+Crea un file `.env` nella cartella `dpp-frontend` puntando all'endpoint API del backend:
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
+Avvia l'applicazione React:
+```bash
+npm run dev
+```
+L'interfaccia sarà accessibile all'indirizzo `http://localhost:5173`.
