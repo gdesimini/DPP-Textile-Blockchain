@@ -72,3 +72,17 @@ Avvia l'applicazione React:
 npm run dev
 ```
 L'interfaccia sarà accessibile all'indirizzo `http://localhost:5173`.
+
+## 🧪 Testing Automatico (Unit Testing)
+Il backend (`dpp-backend`) include una suite di **13 test unitari** sviluppati con **Jest** (con mock delle dipendenze esterne come Google Gemini API, Mongoose, `bcryptjs` e `jsonwebtoken`) per garantire l'affidabilità dei componenti critici senza effettuare chiamate reali a database o API esterne.
+
+### Suite coperte:
+- **`authMiddleware.test.js`:** verifica del token JWT mancante (`401`), `JWT_SECRET` non configurato (`500`), token invalido/scaduto (`403`) e propagazione di `req.user` (`next()`).
+- **`aiController.test.js`:** gestione assenza immagini (`400`), chiave API mancante (`500`), estrazione con mock di Google Gemini e pulizia automatica dei residui testuali (`200`), gestione errori del modello AI (`500`).
+- **`authController.test.js`:** validazione campi nel login, controllo credenziali errate, autorizzazione RBAC `superadmin` per la registrazione brand (`403`) e vincoli di sicurezza/complessità nel cambio password (`400`).
+
+### Esecuzione dei test:
+```bash
+cd dpp-backend
+npm test
+```
