@@ -73,8 +73,8 @@ npm run dev
 ```
 L'interfaccia sarà accessibile all'indirizzo `http://localhost:5173`.
 
-## 🧪 Testing Automatico (Unit Testing)
-Il backend (`dpp-backend`) include una suite di **13 test unitari** sviluppati con **Jest** (con mock delle dipendenze esterne come Google Gemini API, Mongoose, `bcryptjs` e `jsonwebtoken`) per garantire l'affidabilità dei componenti critici senza effettuare chiamate reali a database o API esterne.
+## 🧪 Testing Automatico
+Il backend include una suite di **13 test** sviluppati con **Jest** (con mock delle dipendenze esterne come Google Gemini API, Mongoose, `bcryptjs` e `jsonwebtoken`) per garantire l'affidabilità dei componenti critici senza effettuare chiamate reali a database o API esterne.
 
 ### Suite coperte:
 - **`authMiddleware.test.js`:** verifica del token JWT mancante (`401`), `JWT_SECRET` non configurato (`500`), token invalido/scaduto (`403`) e propagazione di `req.user` (`next()`).
